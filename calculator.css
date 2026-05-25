@@ -1,0 +1,79 @@
+.main{
+    margin: 5px;
+}
+body{
+    width: 95%;
+    height: 97.7vh;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(63, 60, 63);
+}
+.head{
+    border: 1px solid rgb(239, 236, 236);
+    text-align: center;
+    background-color: rgb(0, 0, 0,0.3);
+    border-radius: 30px;
+    box-shadow: 2px 2px 2px 2px rgb(97, 84, 84,0.7);
+    padding: 10px;
+}
+.title{
+    color: white;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 30px;
+    font-family: Arial, sans-serif;
+    letter-spacing: 2px;
+    padding-bottom: 10px;
+    text-shadow:2px 2px 2px rgb(228, 143, 143);
+}
+button{
+    width: 60px;
+    height: 60px;
+    color: white;
+    background-color:rgb(0, 0, 0,0.2);
+    border:none;
+    border-radius: 50%;
+    box-shadow: -3px -3px 3px  rgba(66, 60, 61, 0.9);
+    font-size: x-large;
+    padding: 10px;
+    margin: 10px;
+    cursor: pointer;
+}
+#input{
+    /* background-color: black; */
+    width: 98%;
+    height: 50px;
+    color: white;
+    box-shadow: 0px 3px 15px rgb(66, 60, 60); 
+    background: transparent;
+    text-align: right;
+    font-size: 25px;
+    border: none;
+    cursor: pointer;
+}
+button:hover {
+  background-color: rgb(30, 30, 30,0.1);
+  transform: scale(1.05);
+  transition: 0.2s;
+}
+input::placeholder{
+    color:white
+}
+#eql{
+    background-color: rgb(255, 165, 0,0.6);
+}
+.operator{
+    color:rgb(38, 185, 38);
+}
+
+footer {
+    color: #DBEDF3;
+    font-family: sans-serif;
+    margin-top: 50px;
+}
+.block{
+    display: block;
+    text-align: center;
+}
+

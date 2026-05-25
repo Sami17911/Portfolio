@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stop Watch With Timer</title>
+    <style>
+        body{
+            background-image: linear-gradient(215deg,#7FCE67, #AB40C0);
+            display:grid;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #timer{
+            font-size: 50px;
+            margin-bottom:10px;
+            text-align: center;
+        }
+        button{
+            inline-size: 90px;
+            border:1px solid #f8e3c4;
+            padding: 5px;
+            padding-left: 10px;
+            padding-right: 10px;
+            margin: 5px;
+            cursor: pointer;
+            background-color: #f8e3c4;
+            border-radius: 15px;
+        }
+        button:hover{
+            color: #f8e3c4;
+            background-color: rgba(113, 115, 120, 0.552);
+        }
+        section{
+            background-color: rgba(113, 115, 120, 0.552);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        div{
+            text-align: center;
+        }
+        .resetValue{
+            font-size: 18px;
+            color:rgb(179, 14, 14);
+        }
+        .footer{
+            font-size: 1.1rem;
+        }
+    </style> 
+</head>
+<body>
+    <section>
+        <div>
+            <p id="timer">0</p>
+        </div>
+        <div>
+            <button class="start">Start</button>
+            <button class="reset">Reset</button>
+        </div>
+        <div>
+            <button class="stop">Stop</button>
+            <button class="getTime">Get Time</button>
+        </div>
+        <div>
+            <button class="clearTime">Clear Time</button>
+        </div>
+        <div class="resetValue"></div>
+    </section>
+    <div class="footer">
+            <footer>Made with ❤️ by Samiksha</footer>
+    </div>
+    <script>
+        let intervalId;
+        const countDown=document.getElementById("timer");
+        const resetVal=document.querySelector(".resetValue");
+        let startCount=0;
+        const startTimer=()=>{
+            intervalId=setInterval(()=>{
+                countDown.innerText=startCount++;
+            },1000);
+        };
+
+        const stopTimer=()=>{
+            clearInterval(intervalId);
+        };
+
+        const resetTimer=()=>{
+            startCount=0;
+            countDown.innerText=startCount;
+            clearInterval(intervalId);
+        };
+
+        const showStopTimer=()=>{
+            const newPar=document.createElement("p");
+            newPar.innerText=`The stop time is ${startCount-1}`;
+            resetVal.append(newPar);
+        }
+
+        const clearTimer=()=>{
+            resetTimer();
+            resetVal.innerHTML="";
+        };
+        const startElement=document.querySelector(".start").addEventListener("click",startTimer);
+        const stopElement=document.querySelector(".stop").addEventListener("click",stopTimer);
+        const getTimeElement=document.querySelector(".getTime").addEventListener("click",showStopTimer);
+        const clearTimeElement=document.querySelector(".clearTime").addEventListener("click",clearTimer);
+        const resetElement=document.querySelector(".reset").addEventListener("click",resetTimer);
+    </script>
+</body>
+</html>
